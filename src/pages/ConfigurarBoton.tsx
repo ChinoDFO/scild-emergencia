@@ -95,6 +95,12 @@ export default function ConfigurarBoton() {
   const [aviso, setAviso] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reconfigurando, setReconfigurando] = useState(false);
+  // Para saber si el nombre del establecimiento realmente cambió: solo en ese
+  // caso vale la pena tocar el endpoint del grupo, que exige ser su ADMIN.
+  // Quien solo es titular del botón (no admin del grupo) debe poder guardar
+  // el resto de la config —incluida la red de respaldo— sin que ese intento
+  // de renombrar algo que no tocó lo tire con un 403.
+  const [nombreGrupoOriginal, setNombreGrupoOriginal] = useState("");
 
   useEffect(() => {
     if (!id) return;
@@ -103,6 +109,7 @@ export default function ConfigurarBoton() {
         const b = acceso.botones.find((x) => x.id === id) ?? null;
         setBoton(b);
         setNombreGrupo(b?.grupos[0]?.name ?? "");
+        setNombreGrupoOriginal(b?.grupos[0]?.name ?? "");
         setDireccion(b?.direccion ?? "");
         setConfig(cfg);
         setNombreBoton(cfg.nombre ?? "");
@@ -122,9 +129,12 @@ export default function ConfigurarBoton() {
 
     try {
       // El nombre del establecimiento vive en el grupo y ya tenía su propio
-      // endpoint: se sigue guardando por ahí, sin tocar esa lógica.
-      if (principal) {
+      // endpoint: se sigue guardando por ahí, sin tocar esa lógica. Solo si
+      // de verdad cambió, porque ese endpoint exige ser ADMIN del grupo y no
+      // todo titular de un botón lo es.
+      if (principal && nombreGrupo.trim() !== nombreGrupoOriginal) {
         await actualizarGrupo(principal.id, { name: nombreGrupo.trim() });
+        setNombreGrupoOriginal(nombreGrupo.trim());
       }
 
       // Solo se manda lo que tiene valor. Un campo vacío no es "ponlo en
