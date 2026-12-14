@@ -56,7 +56,7 @@ android {
     namespace "com.scild.emergencia"
     defaultConfig {
         applicationId "com.scild.emergencia"
-        minSdkVersion 21
+        minSdkVersion 24
         targetSdkVersion 36
         versionCode 1
         versionName "1.0.0"
