@@ -28,6 +28,7 @@ const Ayuda = lazy(() => import("./pages/Ayuda"));
 const Legal = lazy(() => import("./pages/Legal"));
 const Codigos = lazy(() => import("./pages/Codigos"));
 const Admin = lazy(() => import("./pages/Admin"));
+const PrivacidadPublica = lazy(() => import("./pages/PrivacidadPublica"));
 
 export default function App() {
   return (
@@ -44,6 +45,7 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/recuperar" element={<Recuperar />} />
+          <Route path="/privacidad" element={<PrivacidadPublica />} />
           <Route path="/" element={<Navigate to="/grupos" replace />} />
           <Route
             path="/perfil"
